@@ -1,0 +1,1954 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#070a0d">
+  <meta name="description" content="XСORTEX Silver Vault — финальное секретное хранилище экосистемы Vinget.">
+  <title>𝕏ℂ𝕆ℝ𝕋𝔼𝕏 𝕊ilver Vault — Vinget</title>
+
+  <!-- SUPABASE CONFIGURATION -->
+  <script>
+    const SUPABASE_URL = "https://YOUR-PROJECT.supabase.co";
+    const SUPABASE_ANON_KEY = "YOUR_SUPABASE_ANON_KEY";
+  </script>
+
+  <!-- SUPABASE JS SDK -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap');
+
+    :root {
+      --bg: #070a0d;
+      --panel: rgba(20, 27, 31, .76);
+      --glass: rgba(255,255,255,.045);
+      --border: rgba(218,235,229,.13);
+      --white: #f0f5f2;
+      --muted: #82918b;
+      --green: #39e6a1;
+      --green-dark: #0a9465;
+      --silver: #dce5e2;
+      --red: #ff526d;
+      --gold: #e8c77c;
+      --shadow: 0 25px 100px rgba(0,0,0,.48);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      min-height: 100vh;
+      overflow-x: hidden;
+      background:
+        radial-gradient(ellipse at 50% -15%, rgba(52,112,92,.22), transparent 50%),
+        radial-gradient(ellipse at 90% 45%, rgba(39,81,75,.12), transparent 45%),
+        radial-gradient(ellipse at 5% 80%, rgba(102,118,128,.09), transparent 40%),
+        var(--bg);
+      color: var(--white);
+      font-family: 'Inter', sans-serif;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      pointer-events: none;
+      opacity: .22;
+      background-image:
+        radial-gradient(1px 1px at 10% 20%, white 50%, transparent),
+        radial-gradient(1px 1px at 70% 40%, white 50%, transparent),
+        radial-gradient(2px 2px at 30% 80%, white 50%, transparent),
+        radial-gradient(1px 1px at 90% 90%, white 50%, transparent),
+        radial-gradient(1px 1px at 50% 10%, white 50%, transparent);
+      background-size: 180px 180px;
+    }
+
+    button, input {
+      font: inherit;
+    }
+
+    button {
+      cursor: pointer;
+    }
+
+    .container {
+      width: min(940px, calc(100% - 36px));
+      margin: auto;
+    }
+
+    .topbar {
+      height: 74px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid rgba(255,255,255,.07);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      font-size: 13px;
+      font-weight: 800;
+      letter-spacing: 2px;
+    }
+
+    .brand-icon {
+      width: 35px;
+      height: 35px;
+      display: grid;
+      place-items: center;
+      border: 1px solid rgba(57,230,161,.35);
+      border-radius: 12px;
+      background: rgba(57,230,161,.08);
+      color: var(--green);
+      box-shadow: 0 0 25px rgba(57,230,161,.12);
+    }
+
+    .live {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 10px;
+      font-weight: 800;
+      color: var(--green);
+      letter-spacing: 1.5px;
+    }
+
+    .live-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--green);
+      box-shadow: 0 0 12px var(--green);
+      animation: pulse 1.5s infinite;
+    }
+
+    @keyframes pulse {
+      50% { opacity: .35; }
+    }
+
+    .hero {
+      text-align: center;
+      padding: 66px 0 35px;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      border: 1px solid rgba(57,230,161,.22);
+      background: rgba(57,230,161,.055);
+      color: var(--green);
+      padding: 8px 14px;
+      border-radius: 100px;
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 2px;
+      margin-bottom: 25px;
+    }
+
+    h1 {
+      font-size: clamp(25px, 5vw, 45px);
+      line-height: 1.2;
+      font-weight: 900;
+      letter-spacing: -1.7px;
+      background: linear-gradient(110deg, #fff 10%, #aebdb8 48%, #49d9a1 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      filter: drop-shadow(0 5px 25px rgba(57,230,161,.12));
+    }
+
+    .hero p {
+      max-width: 670px;
+      margin: 20px auto 0;
+      color: #a0ada8;
+      line-height: 1.8;
+      font-size: 14px;
+    }
+
+    .vault-card {
+      position: relative;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      border-radius: 28px;
+      padding: clamp(22px, 5vw, 44px);
+      background: linear-gradient(145deg, rgba(29,40,43,.85), rgba(11,16,19,.89));
+      box-shadow: var(--shadow), inset 0 1px rgba(255,255,255,.07);
+      backdrop-filter: blur(28px);
+      -webkit-backdrop-filter: blur(28px);
+    }
+
+    .vault-card::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 12%;
+      width: 76%;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(57,230,161,.6), transparent);
+    }
+
+    .vault-heading {
+      text-align: center;
+      margin-bottom: 32px;
+    }
+
+    .vault-symbol {
+      width: 75px;
+      height: 75px;
+      margin: 0 auto 17px;
+      display: grid;
+      place-items: center;
+      border: 1px solid rgba(57,230,161,.35);
+      border-radius: 24px;
+      font-size: 32px;
+      background: radial-gradient(circle, rgba(57,230,161,.15), rgba(255,255,255,.015));
+      box-shadow: 0 0 40px rgba(57,230,161,.12);
+    }
+
+    .vault-heading h2 {
+      font-size: 21px;
+      letter-spacing: 1px;
+    }
+
+    .vault-heading p {
+      margin-top: 9px;
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    .section-label {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin: 27px 0 15px;
+      color: #c6d1cc;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+    }
+
+    .section-label::after {
+      content: "";
+      height: 1px;
+      flex: 1;
+      background: rgba(255,255,255,.09);
+    }
+
+    .form-group {
+      margin-bottom: 17px;
+    }
+
+    .form-group label {
+      display: block;
+      margin-bottom: 9px;
+      font-size: 12px;
+      color: #c5d0ca;
+      font-weight: 600;
+    }
+
+    .input-wrap {
+      position: relative;
+    }
+
+    .input-wrap input {
+      width: 100%;
+      height: 53px;
+      border: 1px solid rgba(255,255,255,.12);
+      border-radius: 13px;
+      padding: 0 16px;
+      outline: none;
+      color: white;
+      background: rgba(0,0,0,.25);
+      transition: .25s;
+      font-size: 13px;
+    }
+
+    .input-wrap input::placeholder {
+      color: #586760;
+    }
+
+    .input-wrap input:focus {
+      border-color: rgba(57,230,161,.65);
+      box-shadow: 0 0 0 3px rgba(57,230,161,.07);
+      background: rgba(0,0,0,.4);
+    }
+
+    .fragment-list {
+      display: grid;
+      gap: 13px;
+    }
+
+    .fragment {
+      padding: 16px;
+      border: 1px solid rgba(255,255,255,.09);
+      border-radius: 16px;
+      background: rgba(255,255,255,.025);
+      transition: .3s;
+    }
+
+    .fragment.unlocked {
+      border-color: rgba(57,230,161,.55);
+      background: rgba(57,230,161,.055);
+      box-shadow: inset 0 0 25px rgba(57,230,161,.035), 0 0 20px rgba(57,230,161,.055);
+    }
+
+    .fragment-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .fragment-title {
+      font-size: 12px;
+      font-weight: 700;
+      color: #d3ded8;
+    }
+
+    .lock-status {
+      font-size: 10px;
+      color: #77847e;
+      white-space: nowrap;
+      transition: .3s;
+    }
+
+    .fragment.unlocked .lock-status {
+      color: var(--green);
+      font-weight: 800;
+    }
+
+    .fragment .input-wrap input {
+      height: 47px;
+      letter-spacing: 2px;
+      font-weight: 800;
+      text-transform: uppercase;
+    }
+
+    .fragment.unlocked input {
+      border-color: rgba(57,230,161,.45);
+      color: var(--green);
+    }
+
+    .progress-area {
+      margin: 23px 0;
+    }
+
+    .progress-text {
+      display: flex;
+      justify-content: space-between;
+      font-size: 11px;
+      color: var(--muted);
+      margin-bottom: 10px;
+    }
+
+    .progress-track {
+      height: 5px;
+      background: rgba(255,255,255,.08);
+      border-radius: 20px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #15986b, #5af5b8);
+      border-radius: 20px;
+      box-shadow: 0 0 15px var(--green);
+      transition: width .4s ease;
+    }
+
+    .unlock-btn {
+      position: relative;
+      width: 100%;
+      min-height: 58px;
+      border: 1px solid rgba(57,230,161,.4);
+      border-radius: 15px;
+      color: #06120d;
+      background: linear-gradient(110deg, #36d99a, #a2f6d2);
+      font-size: 12px;
+      font-weight: 900;
+      letter-spacing: .3px;
+      box-shadow: 0 8px 35px rgba(57,230,161,.16);
+      transition: .3s;
+    }
+
+    .unlock-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 40px rgba(57,230,161,.3);
+    }
+
+    .unlock-btn:disabled {
+      opacity: .55;
+      cursor: wait;
+      transform: none;
+    }
+
+    .message {
+      display: none;
+      margin-top: 17px;
+      padding: 15px;
+      border-radius: 12px;
+      font-size: 12px;
+      line-height: 1.6;
+      text-align: center;
+    }
+
+    .message.error {
+      display: block;
+      color: #ff899b;
+      background: rgba(255,82,109,.09);
+      border: 1px solid rgba(255,82,109,.2);
+    }
+
+    .message.success {
+      display: block;
+      color: var(--green);
+      background: rgba(57,230,161,.08);
+      border: 1px solid rgba(57,230,161,.2);
+    }
+
+    .shake {
+      animation: shake .45s ease;
+    }
+
+    @keyframes shake {
+      0%,100% { transform: translateX(0); }
+      15%,45%,75% { transform: translateX(-8px); }
+      30%,60%,90% { transform: translateX(8px); }
+    }
+
+    .security-note {
+      margin-top: 20px;
+      color: #687871;
+      text-align: center;
+      font-size: 10px;
+      line-height: 1.7;
+    }
+
+    /* HALL OF FAME */
+
+    .hall {
+      padding: 80px 0 55px;
+    }
+
+    .hall-heading {
+      text-align: center;
+      margin-bottom: 30px;
+    }
+
+    .hall-heading .eyebrow {
+      margin-bottom: 15px;
+    }
+
+    .hall-heading h2 {
+      font-size: clamp(24px, 4vw, 34px);
+      letter-spacing: -1px;
+    }
+
+    .hall-heading p {
+      margin-top: 10px;
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .hall-card {
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      overflow: hidden;
+      background: rgba(18,25,28,.75);
+      backdrop-filter: blur(20px);
+      box-shadow: var(--shadow);
+    }
+
+    .hall-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      padding: 20px 23px;
+      border-bottom: 1px solid rgba(255,255,255,.08);
+    }
+
+    .hall-top h3 {
+      font-size: 12px;
+      letter-spacing: 1.5px;
+    }
+
+    .winner-count {
+      color: var(--green);
+      font-size: 11px;
+      font-weight: 800;
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 520px;
+    }
+
+    th {
+      padding: 16px 20px;
+      text-align: left;
+      color: #788780;
+      font-size: 10px;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      font-weight: 700;
+      background: rgba(255,255,255,.018);
+    }
+
+    td {
+      padding: 17px 20px;
+      border-top: 1px solid rgba(255,255,255,.055);
+      font-size: 12px;
+      color: #d3ddd7;
+    }
+
+    tbody tr {
+      transition: .2s;
+    }
+
+    tbody tr:hover {
+      background: rgba(255,255,255,.035);
+    }
+
+    .place {
+      font-weight: 900;
+      font-size: 14px;
+    }
+
+    .first-row {
+      background: rgba(232,199,124,.055);
+    }
+
+    .champion {
+      color: var(--gold);
+      font-weight: 800;
+    }
+
+    .second {
+      color: #d5e0e3;
+      font-weight: 800;
+    }
+
+    .third {
+      color: #d69a72;
+      font-weight: 800;
+    }
+
+    .finalist {
+      color: #a5b4ac;
+    }
+
+    .empty-state {
+      padding: 45px 20px;
+      text-align: center;
+      color: #75827b;
+      font-size: 12px;
+      line-height: 1.8;
+    }
+
+    .empty-state span {
+      display: block;
+      font-size: 28px;
+      margin-bottom: 12px;
+    }
+
+    /* WINNER SCREEN */
+
+    .winner-screen {
+      display: none;
+      padding: 45px 0;
+      animation: appear .7s ease;
+    }
+
+    .winner-screen.show {
+      display: block;
+    }
+
+    @keyframes appear {
+      from { opacity: 0; transform: translateY(25px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .winner-header {
+      text-align: center;
+      margin-bottom: 30px;
+    }
+
+    .winner-header .trophy {
+      font-size: 58px;
+      filter: drop-shadow(0 0 25px rgba(232,199,124,.4));
+      animation: trophy 2s infinite ease-in-out;
+    }
+
+    @keyframes trophy {
+      50% { transform: translateY(-9px) rotate(4deg); }
+    }
+
+    .winner-header h2 {
+      margin-top: 15px;
+      font-size: clamp(26px, 5vw, 40px);
+      background: linear-gradient(90deg,#fff,#e9ce8d,#fff);
+      color: transparent;
+      -webkit-background-clip: text;
+      background-clip: text;
+    }
+
+    .winner-header p {
+      margin-top: 12px;
+      color: #a5b4ac;
+      font-size: 13px;
+      line-height: 1.7;
+    }
+
+    .certificate {
+      position: relative;
+      overflow: hidden;
+      padding: 35px 28px;
+      border: 1px solid rgba(222,207,151,.42);
+      border-radius: 25px;
+      background:
+        radial-gradient(ellipse at 50% 0%, rgba(213,190,126,.13), transparent 55%),
+        linear-gradient(145deg, rgba(34,43,43,.96), rgba(10,16,18,.98));
+      box-shadow: 0 20px 90px rgba(0,0,0,.45), inset 0 0 60px rgba(215,195,131,.035);
+      text-align: center;
+    }
+
+    .certificate::before,
+    .certificate::after {
+      content: "✧";
+      position: absolute;
+      color: rgba(226,205,139,.35);
+      font-size: 80px;
+    }
+
+    .certificate::before {
+      top: 5px;
+      left: 17px;
+    }
+
+    .certificate::after {
+      bottom: 5px;
+      right: 17px;
+    }
+
+    .cert-brand {
+      color: var(--gold);
+      font-size: 10px;
+      font-weight: 900;
+      letter-spacing: 4px;
+    }
+
+    .cert-title {
+      margin-top: 22px;
+      font-size: clamp(29px, 6vw, 43px);
+      font-weight: 900;
+      letter-spacing: -1px;
+      background: linear-gradient(90deg,#fff,#e8d59c,#fff);
+      color: transparent;
+      -webkit-background-clip: text;
+      background-clip: text;
+    }
+
+    .cert-subtitle {
+      color: #a7b3ad;
+      margin-top: 10px;
+      font-size: 11px;
+      letter-spacing: 2px;
+    }
+
+    .cert-divider {
+      width: 100px;
+      height: 1px;
+      margin: 28px auto;
+      background: linear-gradient(90deg,transparent,var(--gold),transparent);
+    }
+
+    .cert-rank {
+      font-size: 48px;
+      font-weight: 900;
+      color: var(--gold);
+      text-shadow: 0 0 30px rgba(232,199,124,.22);
+    }
+
+    .cert-nickname {
+      margin-top: 12px;
+      font-size: 24px;
+      font-weight: 800;
+      word-break: break-word;
+    }
+
+    .cert-info {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 15px;
+      margin-top: 28px;
+    }
+
+    .cert-info-item {
+      padding: 15px 10px;
+      border: 1px solid rgba(255,255,255,.08);
+      border-radius: 12px;
+      background: rgba(255,255,255,.025);
+    }
+
+    .cert-info-item span {
+      display: block;
+      color: #8e9b94;
+      font-size: 9px;
+      letter-spacing: 1px;
+      margin-bottom: 9px;
+    }
+
+    .cert-info-item strong {
+      font-size: 11px;
+      color: #e2e8e4;
+      overflow-wrap: anywhere;
+    }
+
+    .cert-code {
+      margin-top: 24px;
+      padding: 16px;
+      border: 1px dashed rgba(232,199,124,.4);
+      border-radius: 12px;
+      color: var(--gold);
+      font-size: 18px;
+      font-weight: 900;
+      letter-spacing: 2px;
+    }
+
+    .copy-btn {
+      width: 100%;
+      min-height: 55px;
+      margin-top: 20px;
+      border: 1px solid rgba(232,199,124,.4);
+      border-radius: 13px;
+      background: linear-gradient(110deg,#cbb579,#f2dfaa);
+      color: #17160f;
+      font-size: 12px;
+      font-weight: 900;
+      transition: .3s;
+    }
+
+    .copy-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 30px rgba(232,199,124,.17);
+    }
+
+    .winner-note {
+      text-align: center;
+      margin-top: 17px;
+      color: #8d9c94;
+      font-size: 11px;
+      line-height: 1.8;
+    }
+
+    .footer {
+      padding: 28px 0;
+      text-align: center;
+      border-top: 1px solid rgba(255,255,255,.06);
+      color: #65736d;
+      font-size: 10px;
+      line-height: 2;
+      letter-spacing: .5px;
+    }
+
+    .footer strong {
+      color: #9caaa2;
+    }
+
+    #confetti {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 100;
+    }
+
+    .loading {
+      opacity: .5;
+      pointer-events: none;
+    }
+
+    @media (max-width: 600px) {
+      .hero {
+        padding-top: 48px;
+      }
+
+      .topbar {
+        height: 62px;
+      }
+
+      .brand {
+        font-size: 10px;
+        letter-spacing: 1px;
+      }
+
+      .live {
+        font-size: 8px;
+      }
+
+      .vault-card {
+        border-radius: 20px;
+        padding: 22px 17px;
+      }
+
+      .fragment {
+        padding: 13px;
+      }
+
+      .fragment-title {
+        font-size: 11px;
+      }
+
+      .cert-info {
+        grid-template-columns: 1fr;
+      }
+
+      .certificate {
+        padding: 30px 17px;
+      }
+
+      .hall {
+        padding-top: 60px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <canvas id="confetti"></canvas>
+
+  <header class="container topbar">
+    <div class="brand">
+      <div class="brand-icon">𝕏</div>
+      <span>VINGET · SECRET DIVISION</span>
+    </div>
+
+    <div class="live">
+      <span class="live-dot"></span>
+      SYSTEM ONLINE
+    </div>
+  </header>
+
+  <main class="container">
+
+    <!-- HERO -->
+
+    <section class="hero">
+      <div class="eyebrow">
+        ◈ FINAL LEVEL · CLASSIFIED
+      </div>
+
+      <h1>🔐 𝕏ℂ𝕆ℝ𝕋𝔼𝕏 𝕊ILVER VAULT</h1>
+
+      <p>
+        Ты прошёл через все уровни экосистемы Vinget.
+        Соедини 3 осколка Мастер-Ключа, чтобы разблокировать
+        хранилище и занять место в Зале Славы победителей.
+      </p>
+    </section>
+
+    <!-- VAULT -->
+
+    <section class="vault-card" id="vaultCard">
+
+      <div class="vault-heading">
+        <div class="vault-symbol">🔐</div>
+        <h2>СИСТЕМА АУТЕНТИФИКАЦИИ</h2>
+        <p>Только истинный обладатель трёх осколков получит доступ.</p>
+      </div>
+
+      <form id="vaultForm" autocomplete="off">
+
+        <div class="section-label">
+          <span>01 / Идентификация агента</span>
+        </div>
+
+        <div class="form-group">
+          <label for="nickname">
+            Твой никнейм (как в Linkbook)
+          </label>
+          <div class="input-wrap">
+            <input
+              id="nickname"
+              name="nickname"
+              type="text"
+              placeholder="Например, Agent_Silver"
+              maxlength="40"
+              required
+            >
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="contact">
+            Контакт для выдачи Гипер-приза (Telegram / MAX)
+          </label>
+          <div class="input-wrap">
+            <input
+              id="contact"
+              name="contact"
+              type="text"
+              placeholder="@username или номер телефона"
+              maxlength="100"
+              required
+            >
+          </div>
+        </div>
+
+        <div class="section-label">
+          <span>02 / Сборка Мастер-Ключа</span>
+        </div>
+
+        <div class="fragment-list">
+
+          <div class="fragment" id="fragment1">
+            <div class="fragment-header">
+              <div class="fragment-title">
+                ◈ Осколок №1 — из 𝕊ilver Gate
+              </div>
+              <div class="lock-status" id="status1">
+                🔒 Замок закрыт
+              </div>
+            </div>
+
+            <div class="input-wrap">
+              <input
+                id="key1"
+                type="text"
+                placeholder="ВВЕДИ ПЕРВЫЙ ОСКОЛОК"
+                maxlength="30"
+                spellcheck="false"
+                autocomplete="off"
+                required
+              >
+            </div>
+          </div>
+
+          <div class="fragment" id="fragment2">
+            <div class="fragment-header">
+              <div class="fragment-title">
+                ◈ Осколок №2 — от Стража @silver_guard в BotForge
+              </div>
+              <div class="lock-status" id="status2">
+                🔒 Замок закрыт
+              </div>
+            </div>
+
+            <div class="input-wrap">
+              <input
+                id="key2"
+                type="text"
+                placeholder="ВВЕДИ ВТОРОЙ ОСКОЛОК"
+                maxlength="30"
+                spellcheck="false"
+                autocomplete="off"
+                required
+              >
+            </div>
+          </div>
+
+          <div class="fragment" id="fragment3">
+            <div class="fragment-header">
+              <div class="fragment-title">
+                ◈ Осколок №3 — из Пост-Сейфа в Linkbook
+              </div>
+              <div class="lock-status" id="status3">
+                🔒 Замок закрыт
+              </div>
+            </div>
+
+            <div class="input-wrap">
+              <input
+                id="key3"
+                type="text"
+                placeholder="ВВЕДИ ТРЕТИЙ ОСКОЛОК"
+                maxlength="30"
+                spellcheck="false"
+                autocomplete="off"
+                required
+              >
+            </div>
+          </div>
+
+        </div>
+
+        <div class="progress-area">
+          <div class="progress-text">
+            <span>СИНХРОНИЗАЦИЯ МАСТЕР-КЛЮЧА</span>
+            <strong id="progressText">0 / 3</strong>
+          </div>
+
+          <div class="progress-track">
+            <div class="progress-fill" id="progressFill"></div>
+          </div>
+        </div>
+
+        <button class="unlock-btn" type="submit" id="unlockBtn">
+          🔓 Активировать Мастер-Ключ и открыть 𝕊ilver Vault
+        </button>
+
+        <div class="message" id="message" role="status" aria-live="polite"></div>
+
+        <p class="security-note">
+          ◈ VINGET SECURITY PROTOCOL · ENCRYPTED CONNECTION<br>
+          FINAL ACCESS AUTHORIZED BY 𝕏ℂ𝕆ℝ𝕋𝔼𝕏
+        </p>
+
+      </form>
+    </section>
+
+    <!-- WINNER CERTIFICATE -->
+
+    <section class="winner-screen" id="winnerScreen">
+
+      <div class="winner-header">
+        <div class="trophy">🏆</div>
+        <h2>ХРАНИЛИЩЕ ОТКРЫТО!</h2>
+        <p>
+          Поздравляем! Все три осколка синхронизированы.<br>
+          Ты официально вошёл в историю Vinget.
+        </p>
+      </div>
+
+      <div class="certificate" id="certificate">
+
+        <div class="cert-brand">
+          VINGET · 𝕏ℂ𝕆ℝ𝕋𝔼𝕏
+        </div>
+
+        <div class="cert-title">
+          𝕊ilver
+        </div>
+
+        <div class="cert-subtitle">
+          CERTIFICATE OF VICTORY
+        </div>
+
+        <div class="cert-divider"></div>
+
+        <div style="font-size:10px;color:#a6b0a9;letter-spacing:2px">
+          ОФИЦИАЛЬНОЕ МЕСТО В ЗАЛЕ СЛАВЫ
+        </div>
+
+        <div class="cert-rank" id="certRank">
+          #1
+        </div>
+
+        <div class="cert-nickname" id="certNickname">
+          Agent
+        </div>
+
+        <div class="cert-divider"></div>
+
+        <div class="cert-info">
+
+          <div class="cert-info-item">
+            <span>ДАТА И ВРЕМЯ ФИНИША</span>
+            <strong id="certDate">—</strong>
+          </div>
+
+          <div class="cert-info-item">
+            <span>СТАТУС</span>
+            <strong style="color:#39e6a1">
+              ✓ VERIFIED WINNER
+            </strong>
+          </div>
+
+        </div>
+
+        <div class="cert-code" id="certCode">
+          SLV-WIN-0000
+        </div>
+
+        <div style="margin-top:10px;font-size:9px;color:#8f9b94;letter-spacing:1px">
+          UNIQUE WINNER IDENTIFICATION CODE
+        </div>
+
+      </div>
+
+      <button class="copy-btn" id="copyBtn">
+        📋 Скопировать сертификат для отправки @xcortex
+      </button>
+
+      <p class="winner-note">
+        Сохрани свой сертификат и отправь его @xcortex
+        для подтверждения победы и получения Гипер-приза.
+      </p>
+
+    </section>
+
+    <!-- HALL OF FAME -->
+
+    <section class="hall" id="hall">
+
+      <div class="hall-heading">
+        <div class="eyebrow">
+          ◈ OFFICIAL WINNER REGISTRY
+        </div>
+
+        <h2>🏆 HALL OF FAME</h2>
+
+        <p>
+          Зал Славы победителей 𝕊ilver Vault.<br>
+          История создаётся теми, кто пришёл первым.
+        </p>
+      </div>
+
+      <div class="hall-card">
+
+        <div class="hall-top">
+          <h3>𝕊ILVER · WINNER DATABASE</h3>
+          <div class="winner-count" id="winnerCount">
+            0 ПОБЕДИТЕЛЕЙ
+          </div>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Место</th>
+                <th>Победитель</th>
+                <th>Титул</th>
+                <th>Дата финиша</th>
+              </tr>
+            </thead>
+
+            <tbody id="winnerTable">
+              <tr>
+                <td colspan="4">
+                  <div class="empty-state">
+                    <span>◈</span>
+                    Загрузка базы победителей...
+                  </div>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+      </div>
+
+      <p style="text-align:center;color:#64736b;font-size:10px;margin-top:15px">
+        LIVE DATABASE · SORTED BY FINISH TIME · SUPABASE
+      </p>
+
+    </section>
+
+  </main>
+
+  <footer class="footer">
+    <strong>𝕏ℂ𝕆ℝ𝕋𝔼𝕏 𝕊ILVER VAULT</strong><br>
+    VINGET SECRET DIVISION · FINAL QUEST LEVEL<br>
+    © 2026 · ALL RIGHTS RESERVED
+  </footer>
+
+
+  <script>
+    // ==========================================
+    // 1. SUPABASE INITIALIZATION
+    // ==========================================
+
+    const supabaseConfigured =
+      SUPABASE_URL.startsWith("https://") &&
+      !SUPABASE_URL.includes("YOUR-PROJECT") &&
+      SUPABASE_ANON_KEY.length > 20 &&
+      !SUPABASE_ANON_KEY.includes("YOUR_SUPABASE");
+
+    let supabaseClient = null;
+
+    if (supabaseConfigured && window.supabase) {
+      supabaseClient = window.supabase.createClient(
+        SUPABASE_URL,
+        SUPABASE_ANON_KEY
+      );
+    }
+
+
+    // ==========================================
+    // 2. SECRET MASTER KEY
+    // ==========================================
+
+    const SECRET_KEYS = [
+      "SLV-77",
+      "X92",
+      "CORE-01"
+    ];
+
+    const KEY_IDS = [
+      "key1",
+      "key2",
+      "key3"
+    ];
+
+
+    // ==========================================
+    // 3. DOM ELEMENTS
+    // ==========================================
+
+    const vaultForm = document.getElementById("vaultForm");
+    const vaultCard = document.getElementById("vaultCard");
+    const unlockBtn = document.getElementById("unlockBtn");
+    const message = document.getElementById("message");
+
+    const progressFill = document.getElementById("progressFill");
+    const progressText = document.getElementById("progressText");
+
+    const winnerScreen = document.getElementById("winnerScreen");
+    const winnerTable = document.getElementById("winnerTable");
+    const winnerCount = document.getElementById("winnerCount");
+
+    let currentCertificate = null;
+
+
+    // ==========================================
+    // 4. KEY VALIDATION
+    // ==========================================
+
+    function normalizeKey(value) {
+      return value.trim().replace(/\s+/g, "").toUpperCase();
+    }
+
+    function isKeyCorrect(index) {
+      const input = document.getElementById(KEY_IDS[index]);
+
+      return normalizeKey(input.value) === SECRET_KEYS[index];
+    }
+
+    function updateKeyStatus() {
+
+      let unlockedCount = 0;
+
+      KEY_IDS.forEach((id, index) => {
+
+        const input = document.getElementById(id);
+        const fragment = document.getElementById("fragment" + (index + 1));
+        const status = document.getElementById("status" + (index + 1));
+
+        if (isKeyCorrect(index)) {
+
+          unlockedCount++;
+
+          fragment.classList.add("unlocked");
+          status.textContent = "✓ Замок разблокирован";
+
+        } else {
+
+          fragment.classList.remove("unlocked");
+          status.textContent = "🔒 Замок закрыт";
+
+        }
+
+      });
+
+      progressText.textContent = unlockedCount + " / 3";
+      progressFill.style.width = (unlockedCount / 3 * 100) + "%";
+
+      return unlockedCount;
+    }
+
+
+    KEY_IDS.forEach(id => {
+
+      document.getElementById(id).addEventListener("input", () => {
+
+        updateKeyStatus();
+
+        message.className = "message";
+        message.textContent = "";
+
+      });
+
+    });
+
+
+    // ==========================================
+    // 5. NOTIFICATIONS
+    // ==========================================
+
+    function showMessage(text, type) {
+
+      message.textContent = text;
+      message.className = "message " + type;
+
+    }
+
+
+    // ==========================================
+    // 6. CERTIFICATE CODE GENERATOR
+    // ==========================================
+
+    function generateCertificateCode() {
+
+      const chars = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
+
+      const randomValues = new Uint32Array(4);
+
+      crypto.getRandomValues(randomValues);
+
+      let suffix = "";
+
+      for (let i = 0; i < 4; i++) {
+        suffix += chars[randomValues[i] % chars.length];
+      }
+
+      return "SLV-WIN-" + suffix;
+
+    }
+
+
+    // ==========================================
+    // 7. DATABASE: GET WINNERS
+    // ==========================================
+
+    async function getWinners() {
+
+      if (!supabaseClient) {
+        throw new Error("Supabase не настроен.");
+      }
+
+      const { data, error } = await supabaseClient
+        .from("silver_winners")
+        .select("id, nickname, contact, cert_code, finished_at")
+        .order("finished_at", { ascending: true })
+        .order("id", { ascending: true });
+
+      if (error) {
+        throw error;
+      }
+
+      return data || [];
+
+    }
+
+
+    // ==========================================
+    // 8. DATABASE: REGISTER WINNER
+    // ==========================================
+
+    async function registerWinner(nickname, contact) {
+
+      if (!supabaseClient) {
+
+        throw new Error(
+          "База данных не подключена. Проверь SUPABASE_URL и SUPABASE_ANON_KEY."
+        );
+
+      }
+
+      const certCode = generateCertificateCode();
+
+      const { data, error } = await supabaseClient
+        .from("silver_winners")
+        .insert([
+          {
+            nickname: nickname,
+            contact: contact,
+            cert_code: certCode
+          }
+        ])
+        .select("id, nickname, contact, cert_code, finished_at")
+        .single();
+
+      if (error) {
+        throw error;
+      }
+
+      return data;
+
+    }
+
+
+    // ==========================================
+    // 9. HALL OF FAME RENDERING
+    // ==========================================
+
+    function escapeHTML(value) {
+
+      return String(value ?? "").replace(/[&<>"']/g, char => {
+
+        const map = {
+          "&": "&amp;",
+          "<": "&lt;",
+          ">": "&gt;",
+          '"': "&quot;",
+          "'": "&#039;"
+        };
+
+        return map[char];
+
+      });
+
+    }
+
+
+    function getTitle(rank) {
+
+      if (rank === 1) {
+        return {
+          icon: "🥇",
+          text: "1 МЕСТО · АБСОЛЮТНЫЙ ЧЕМПИОН 𝕊ILVER",
+          className: "champion"
+        };
+      }
+
+      if (rank === 2) {
+        return {
+          icon: "🥈",
+          text: "2 МЕСТО",
+          className: "second"
+        };
+      }
+
+      if (rank === 3) {
+        return {
+          icon: "🥉",
+          text: "3 МЕСТО",
+          className: "third"
+        };
+      }
+
+      return {
+        icon: "🏅",
+        text: "Финалист 𝕊ilver",
+        className: "finalist"
+      };
+
+    }
+
+
+    function formatDate(date) {
+
+      if (!date) return "—";
+
+      return new Intl.DateTimeFormat("ru-RU", {
+        day: "2-digit",
+        month: "2-digit",
+        year: "numeric",
+        hour: "2-digit",
+        minute: "2-digit",
+        second: "2-digit",
+        timeZone: "Europe/Warsaw"
+      }).format(new Date(date));
+
+    }
+
+
+    function renderWinners(winners) {
+
+      winnerCount.textContent =
+        winners.length + " " +
+        (winners.length === 1 ? "ПОБЕДИТЕЛЬ" : "ПОБЕДИТЕЛЕЙ");
+
+      if (!winners.length) {
+
+        winnerTable.innerHTML = `
+          <tr>
+            <td colspan="4">
+              <div class="empty-state">
+                <span>◈</span>
+                Зал Славы пока пуст.<br>
+                Стань первым обладателем титула 𝕊ilver!
+              </div>
+            </td>
+          </tr>
+        `;
+
+        return;
+
+      }
+
+      winnerTable.innerHTML = winners.map((winner, index) => {
+
+        const rank = index + 1;
+        const title = getTitle(rank);
+
+        return `
+          <tr class="${rank === 1 ? "first-row" : ""}">
+
+            <td>
+              <span class="place ${title.className}">
+                #${rank}
+              </span>
+            </td>
+
+            <td>
+              <strong>${escapeHTML(winner.nickname)}</strong>
+            </td>
+
+            <td>
+              <span class="${title.className}">
+                ${title.icon} ${escapeHTML(title.text)}
+              </span>
+            </td>
+
+            <td style="color:#84938b;font-size:11px">
+              ${escapeHTML(formatDate(winner.finished_at))}
+            </td>
+
+          </tr>
+        `;
+
+      }).join("");
+
+    }
+
+
+    async function refreshHall() {
+
+      try {
+
+        const winners = await getWinners();
+
+        renderWinners(winners);
+
+      } catch (error) {
+
+        console.error("Hall of Fame error:", error);
+
+        winnerTable.innerHTML = `
+          <tr>
+            <td colspan="4">
+              <div class="empty-state">
+                <span>⚠</span>
+                Не удалось загрузить базу победителей.<br>
+                Проверь подключение Supabase и настройки доступа.
+              </div>
+            </td>
+          </tr>
+        `;
+
+      }
+
+    }
+
+
+    // ==========================================
+    // 10. WINNER CERTIFICATE
+    // ==========================================
+
+    function displayCertificate(winner, rank) {
+
+      const rankText = "#" + rank;
+
+      document.getElementById("certRank").textContent = rankText;
+
+      document.getElementById("certNickname").textContent =
+        winner.nickname;
+
+      document.getElementById("certDate").textContent =
+        formatDate(winner.finished_at);
+
+      document.getElementById("certCode").textContent =
+        winner.cert_code;
+
+      currentCertificate = {
+        rank: rank,
+        nickname: winner.nickname,
+        contact: winner.contact,
+        finishedAt: formatDate(winner.finished_at),
+        certCode: winner.cert_code
+      };
+
+      winnerScreen.classList.add("show");
+
+      winnerScreen.scrollIntoView({
+        behavior: "smooth",
+        block: "start"
+      });
+
+    }
+
+
+    // ==========================================
+    // 11. CONFETTI ANIMATION
+    // ==========================================
+
+    const canvas = document.getElementById("confetti");
+    const ctx = canvas.getContext("2d");
+
+    let particles = [];
+    let animationRunning = false;
+
+    function resizeCanvas() {
+
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+
+      canvas.width = window.innerWidth * dpr;
+      canvas.height = window.innerHeight * dpr;
+
+      canvas.style.width = window.innerWidth + "px";
+      canvas.style.height = window.innerHeight + "px";
+
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+    }
+
+    window.addEventListener("resize", resizeCanvas);
+
+    resizeCanvas();
+
+
+    function launchConfetti() {
+
+      particles = [];
+
+      const colors = [
+        "#39e6a1",
+        "#dce5e2",
+        "#e8c77c",
+        "#a2f6d2",
+        "#ffffff"
+      ];
+
+      for (let i = 0; i < 180; i++) {
+
+        particles.push({
+
+          x: Math.random() * window.innerWidth,
+          y: -Math.random() * window.innerHeight,
+
+          size: Math.random() * 6 + 3,
+
+          speedY: Math.random() * 4 + 2,
+          speedX: (Math.random() - .5) * 4,
+
+          rotation: Math.random() * 360,
+          rotationSpeed: (Math.random() - .5) * 10,
+
+          color: colors[Math.floor(Math.random() * colors.length)]
+
+        });
+
+      }
+
+      if (!animationRunning) {
+        animationRunning = true;
+        requestAnimationFrame(animateConfetti);
+      }
+
+    }
+
+
+    function animateConfetti() {
+
+      ctx.clearRect(
+        0,
+        0,
+        window.innerWidth,
+        window.innerHeight
+      );
+
+      particles.forEach(p => {
+
+        p.x += p.speedX;
+        p.y += p.speedY;
+        p.rotation += p.rotationSpeed;
+
+        ctx.save();
+
+        ctx.translate(p.x, p.y);
+        ctx.rotate(p.rotation * Math.PI / 180);
+
+        ctx.fillStyle = p.color;
+
+        ctx.fillRect(
+          -p.size / 2,
+          -p.size / 2,
+          p.size,
+          p.size * .65
+        );
+
+        ctx.restore();
+
+      });
+
+      particles = particles.filter(
+        p => p.y < window.innerHeight + 20
+      );
+
+      if (particles.length > 0) {
+
+        requestAnimationFrame(animateConfetti);
+
+      } else {
+
+        animationRunning = false;
+
+        ctx.clearRect(
+          0,
+          0,
+          window.innerWidth,
+          window.innerHeight
+        );
+
+      }
+
+    }
+
+
+    // ==========================================
+    // 12. COPY CERTIFICATE
+    // ==========================================
+
+    document.getElementById("copyBtn").addEventListener("click", async () => {
+
+      if (!currentCertificate) return;
+
+      const c = currentCertificate;
+
+      const certificateText = `
+🏆 ОФИЦИАЛЬНЫЙ СЕРТИФИКАТ ПОБЕДИТЕЛЯ 𝕊ILVER VAULT
+
+𝕏ℂ𝕆ℝ𝕋𝔼𝕏 · VINGET
+
+👑 Место в Hall of Fame: ${c.rank}
+👤 Никнейм: ${c.nickname}
+📅 Время финиша: ${c.finishedAt}
+
+🔐 Уникальный код: ${c.certCode}
+
+Статус: ✓ VERIFIED WINNER
+
+Я прошёл все три уровня и успешно открыл финальное хранилище 𝕊ilver Vault!
+
+Отправлено для подтверждения @xcortex.
+      `.trim();
+
+      const button = document.getElementById("copyBtn");
+
+      try {
+
+        await navigator.clipboard.writeText(certificateText);
+
+        button.textContent = "✓ Сертификат скопирован!";
+
+        setTimeout(() => {
+
+          button.textContent =
+            "📋 Скопировать сертификат для отправки @xcortex";
+
+        }, 2500);
+
+      } catch (error) {
+
+        const textarea = document.createElement("textarea");
+
+        textarea.value = certificateText;
+
+        textarea.style.position = "fixed";
+        textarea.style.opacity = "0";
+
+        document.body.appendChild(textarea);
+
+        textarea.select();
+
+        const copied = document.execCommand("copy");
+
+        textarea.remove();
+
+        button.textContent = copied
+          ? "✓ Сертификат скопирован!"
+          : "Не удалось скопировать сертификат";
+
+      }
+
+    });
+
+
+    // ==========================================
+    // 13. MASTER UNLOCK PROCESS
+    // ==========================================
+
+    vaultForm.addEventListener("submit", async event => {
+
+      event.preventDefault();
+
+      message.className = "message";
+      message.textContent = "";
+
+      const nickname =
+        document.getElementById("nickname").value.trim();
+
+      const contact =
+        document.getElementById("contact").value.trim();
+
+      if (!nickname || !contact) {
+
+        showMessage(
+          "Заполни никнейм и контакт для получения Гипер-приза.",
+          "error"
+        );
+
+        return;
+
+      }
+
+      const unlockedCount = updateKeyStatus();
+
+      if (unlockedCount !== 3) {
+
+        vaultCard.classList.remove("shake");
+
+        void vaultCard.offsetWidth;
+
+        vaultCard.classList.add("shake");
+
+        showMessage(
+          "Ошибка синхронизации ключа! Проверь все 3 осколка",
+          "error"
+        );
+
+        return;
+
+      }
+
+      if (!supabaseClient) {
+
+        showMessage(
+          "⚠ База Supabase не настроена. Добавь URL проекта и ANON KEY в начало файла.",
+          "error"
+        );
+
+        return;
+
+      }
+
+      unlockBtn.disabled = true;
+
+      unlockBtn.textContent =
+        "◈ СИНХРОНИЗАЦИЯ МАСТЕР-КЛЮЧА...";
+
+      try {
+
+        // Регистрируем победителя в Supabase.
+        const winner = await registerWinner(nickname, contact);
+
+        // Загружаем официальный рейтинг.
+        const winners = await getWinners();
+
+        // Находим фактическое место по записи в базе.
+        const rank = winners.findIndex(
+          item => item.id === winner.id
+        ) + 1;
+
+        if (rank < 1) {
+          throw new Error(
+            "Победитель записан, но не найден в таблице рейтинга. Проверь SELECT policy."
+          );
+        }
+
+        // Показываем сертификат.
+        displayCertificate(winner, rank);
+
+        // Торжественный эффект.
+        launchConfetti();
+
+        // Обновляем Hall of Fame.
+        renderWinners(winners);
+
+        // Скрываем форму после успешного завершения.
+        vaultCard.style.display = "none";
+
+        showMessage(
+          "Мастер-Ключ успешно активирован!",
+          "success"
+        );
+
+      } catch (error) {
+
+        console.error("Vault activation error:", error);
+
+        showMessage(
+          "Ошибка регистрации победителя: " +
+          (error.message || "Неизвестная ошибка") +
+          ". Обратись к администратору Vinget.",
+          "error"
+        );
+
+      } finally {
+
+        unlockBtn.disabled = false;
+
+        unlockBtn.textContent =
+          "🔓 Активировать Мастер-Ключ и открыть 𝕊ilver Vault";
+
+      }
+
+    });
+
+
+    // ==========================================
+    // 14. INITIALIZATION
+    // ==========================================
+
+    async function initializeVault() {
+
+      updateKeyStatus();
+
+      await refreshHall();
+
+    }
+
+    initializeVault();
+
+
+    // ==========================================
+    // 15. LIVE HALL OF FAME REFRESH
+    // ==========================================
+
+    if (supabaseClient) {
+
+      supabaseClient
+        .channel("silver-winners-live")
+        .on(
+          "postgres_changes",
+          {
+            event: "*",
+            schema: "public",
+            table: "silver_winners"
+          },
+          () => {
+            refreshHall();
+          }
+        )
+        .subscribe();
+
+    }
+
+  </script>
+
+</body>
+</html>
